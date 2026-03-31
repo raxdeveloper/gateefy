@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Nocturnal Expedition + Forsythia + Mystic Mint palette */
+    --background: 191 68% 21%; /* #114C5A / base deep teal */
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 40% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 40% 15%;
+
+    --primary: 47 100% 50%; /* #FFC801 Forsythia Yellow */
+    --primary-foreground: 191 68% 21%; /* Dark Teal */
+
+    --secondary: 154 27% 91%; /* #D9E8E2 Mystic Mint */
+    --secondary-foreground: 191 68% 21%;
+
+    --muted: 154 27% 91%;
+    --muted-foreground: 200 15% 46%;
+
+    --accent: 28 100% 60%; /* #FF9932 Deep Saffron */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 69% 41%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 47 100% 50%;
+    --warning-foreground: 191 68% 21%;
+
+    --info: 191 68% 40%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 154 27% 85%;
+    --input: 154 27% 85%;
+    --ring: 47 100% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 201 40% 15%; /* #172B36 Oceanic Noir */
+    --sidebar-foreground: 154 27% 91%;
+    --sidebar-primary: 47 100% 50%;
+    --sidebar-primary-foreground: 191 68% 21%;
+    --sidebar-accent: 191 68% 21%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 191 68% 30%;
+    --sidebar-ring: 47 100% 50%;
+
+    --gradient-primary: linear-gradient(135deg, #114C5A, #172B36);
+    --gradient-accent: linear-gradient(135deg, #FFC801, #FF9932);
+    --gradient-hero: linear-gradient(160deg, #172B36 0%, #114C5A 100%);
+  }
+
+  .dark {
+    /* Same root for now since it's a strongly colored B2B theme */
+    --background: 201 40% 15%; /* Oceanic Noir */
+    --foreground: 0 0% 100%;
+
+    --card: 191 68% 15%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 191 68% 15%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 47 100% 50%;
+    --primary-foreground: 191 68% 21%;
+
+    --secondary: 191 68% 25%;
+    --secondary-foreground: 154 27% 91%;
+
+    --muted: 191 68% 20%;
+    --muted-foreground: 154 27% 75%;
+
+    --accent: 28 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 191 68% 30%;
+    --input: 191 68% 30%;
+    --ring: 47 100% 50%;
+
+    --sidebar-background: 201 40% 10%;
+    --sidebar-foreground: 154 27% 91%;
+    --sidebar-primary: 47 100% 50%;
+    --sidebar-primary-foreground: 191 68% 21%;
+    --sidebar-accent: 191 68% 21%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 191 68% 30%;
+    --sidebar-ring: 47 100% 50%;
+
+    --gradient-primary: linear-gradient(135deg, #FFC801, #FF9932);
+    --gradient-accent: linear-gradient(135deg, #114C5A, #172B36);
+    --gradient-hero: linear-gradient(160deg, #172B36 0%, #114C5A 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-gradient-to-br from-[#114C5A] to-[#172B36] text-foreground antialiased min-h-screen;
+    background-attachment: fixed;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border shadow-sm;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(45, 100%, 50%), hsl(30, 100%, 60%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gradient-border {
+    border-image: linear-gradient(135deg, hsl(185, 65%, 21%), hsl(45, 100%, 50%)) 1;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
